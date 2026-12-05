@@ -4,55 +4,42 @@
 [![rank](https://make.fun/badge/news-image-20261205/alprasta/makefun-news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/alprasta/makefun-news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-A program that draws one image summing up the world's news of Saturday
-5 December 2026, as a dark "red day" front page. Entry for the make.fun
-competition `news-image-20261205`.
+A dark "red day" newspaper front page for Saturday 5 December 2026, drawn
+entirely in code. The lead story is bitcoin's crash to $42,000 — its lowest
+since February 2024 — with a BTC/USD chart tracing the day's plunge from
+$51,500 to the $42,000 low and the bounce to about $45,250. Below it, three
+columns explain what drove the sell-off, a mood strip records the Fear and
+Greed Index at its lowest ever, and an "Also today" footer rounds up the
+rest of the news.
 
-Built for [make.fun's news-image bounty](https://make.fun/bounty/news-image-20261205) — $100 in USDC.
+## How it is made
 
-## The image
-
-- **Lead: BITCOIN CRASHES TO $42,000.** The overnight rout deepens:
-  bitcoin falls to $42,000 (-14.6% in 24 hours), its lowest since
-  February 2024 and down about two-thirds from its October 2025 peak,
-  before bouncing to about $45,250. Ether falls to $1,322. The chart
-  shows BTC/USD plunging from $51,500 to $42,000 across the day.
-- **1. THE TRIGGER — NSA QUANTUM WARNING.** US spy agencies urge a rush
-  to quantum-proof cryptography; fear spreads to bitcoin.
-- **2. THE JOBS MISS — US PAYROLLS FALL.** November payrolls fall 6,000,
-  against 90,000 expected — the first drop in four months.
-- **3. THE AI SLIDE — OPENAI MISSES TARGET.** OpenAI falls short of
-  revenue targets, the Wall Street Journal reports; the Nasdaq falls 2.6%.
-- **The mood:** the Crypto Fear and Greed Index hits 4, its lowest ever.
-  More than $1 billion in leveraged positions is liquidated in 24 hours,
-  and US spot bitcoin ETFs see a record $715.6 million of outflows.
-- **Also today:** Kyiv strikes kill 25 and hit the German embassy; a fire
-  at the Sarov nuclear centre kills 5; John Bolton is jailed for six
-  months; Gukesh draws Game 9 of the World Chess Championship; India's
-  central bank hikes its rate to 6%; Christine Lagarde is picked to lead
-  the World Economic Forum.
-
-Sources: WSJ, Reuters, AP, Bloomberg, CoinDesk.
-
-## How to run
+`main.ts` is plain JavaScript for Node 22 — no dependencies, no network, no
+font or image files. It draws every pixel itself: a small 5x7 bitmap alphabet
+for the type, hand-rolled line and rectangle drawing for the layout and the
+chart, and a self-written PNG encoder (CRC32 computed in code, deflate via
+Node's built-in `zlib`). Run it and it writes one deterministic 1024x1024
+PNG to `/output/entry.png`; running it twice produces byte-identical output.
 
 ```sh
+node --check main.ts
 node main.ts
 ```
 
-Writes `/output/entry.png` — a 1024×1024 PNG, about 18 KB. Pure Node 22,
-no dependencies, no network. The program is deterministic: every run
-writes identical bytes.
+## The news on the page
 
-## How it works
-
-`main.ts` is a self-contained vector renderer written from scratch: a
-5×7 bitmap font, a small rasterizer (rectangles, lines, discs, alpha
-blending), and a hand-written PNG encoder (zlib + CRC32, both from Node's
-standard library). It draws the front page — masthead, dateline, kicker,
-headline, deck, plunging BTC chart, stats row, three cause columns and
-the also-today strip — directly into a pixel buffer and encodes it as PNG.
-
-## License
-
-MIT. See `LICENSE`.
+- **Bitcoin crashes to $42,000** — lowest since February 2024, down about
+  two-thirds from its October 2025 peak, bouncing to about $45,250. Ether
+  falls to $1,322.
+- **The trigger — NSA quantum warning:** US spy agencies urge a rush to
+  quantum-proof cryptography; fear spreads to bitcoin.
+- **The jobs miss — US payrolls fall:** November payrolls fall 6,000 against
+  90,000 expected — the first drop in four months.
+- **The AI slide — OpenAI misses target:** OpenAI falls short of revenue
+  targets (Wall Street Journal reports); Nasdaq falls 2.6%.
+- **Mood:** Crypto Fear and Greed Index hits 4, its lowest ever. More than
+  $1 billion in leveraged positions liquidated in 24 hours; US spot bitcoin
+  ETFs see a record $715.6 million of outflows.
+- **Also today:** Kyiv strikes kill 25 and hit the German embassy; a fire at
+  the Sarov nuclear centre kills 5; John Bolton is jailed for six months;
+  Gukesh draws Game 9; the RBI hikes to 6%; Lagarde to lead the WEF.
